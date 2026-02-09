@@ -6,14 +6,13 @@ type todo =
   ; line_nb : int
   }
 
-let find_todo_in_line line_idx content = 
-  let search = 
-    content
-    |> String.lowercase
-    |> String.substr_index ~pattern:"todo" in
+let find_todo_in_line line_idx content =
+  (* Search for both "todo" and "TODO" (case-insensitive) *)
+  let lowercase_content = String.lowercase content in
+  let search = String.substr_index lowercase_content ~pattern:"todo" in
   match search with
   | Some(_) -> Some({content; line_nb = line_idx + 1})
-  | None      -> None
+  | None    -> None
   
 let find_todos_in_file contents = 
   contents
